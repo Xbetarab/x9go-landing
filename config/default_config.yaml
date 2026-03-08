@@ -1,0 +1,77 @@
+# =============================================================================
+# Telegram Automation Engine - Configuration
+# =============================================================================
+
+# ---- Telegram API Credentials ----
+# Obtain from https://my.telegram.org/apps
+api_id: YOUR_API_ID
+api_hash: "YOUR_API_HASH"
+
+# ---- Account Definitions ----
+# Each account requires a session name and optionally a proxy.
+accounts:
+  - session_name: "account1"
+    phone: "+1234567890"
+    proxy: null  # or { type: "socks5", host: "127.0.0.1", port: 1080, username: null, password: null }
+
+  # - session_name: "account2"
+  #   phone: "+0987654321"
+  #   proxy:
+  #     type: "socks5"
+  #     host: "proxy.example.com"
+  #     port: 1080
+  #     username: "user"
+  #     password: "pass"
+
+# ---- Target Groups ----
+# Groups to post messages in. Use group IDs (integers) or invite links/usernames.
+target_groups:
+  - "https://t.me/example_group"
+  # - -1001234567890
+
+# ---- Messages ----
+# List of messages to rotate through when posting.
+messages:
+  - "Hello! Check out our latest update."
+  - "Hey everyone, hope you're having a great day!"
+  - "New features are live — come take a look!"
+
+# ---- Posting Settings ----
+posting:
+  enabled: true
+  mode: "random"          # "random" or "sequential"
+  interval_seconds: 60    # Base delay between posts
+  jitter_seconds: 5       # Random variance ±N seconds added to interval
+  # Optional: assign specific groups to specific accounts
+  # account_group_mapping:
+  #   account1: ["https://t.me/group1"]
+  #   account2: ["https://t.me/group2"]
+
+# ---- Auto-Responder (DM Engine) Settings ----
+auto_responder:
+  enabled: true
+  # Default greeting for new private messages
+  default_greeting: "Hi! Thanks for reaching out. How can I help you?"
+  # Keyword-based responses: if incoming message contains the keyword, reply with the response
+  keyword_responses:
+    - keywords: ["price", "cost", "pricing"]
+      response: "Our pricing starts at $9.99/month. Visit example.com/pricing for details."
+    - keywords: ["help", "support"]
+      response: "Sure! Please describe your issue and we'll get back to you shortly."
+    - keywords: ["hello", "hi", "hey"]
+      response: "Hey there! Welcome. How can I assist you today?"
+
+# ---- Safety & Anti-Ban ----
+safety:
+  flood_wait_auto_pause: true      # Automatically pause on FloodWaitError
+  max_flood_wait_seconds: 600      # Maximum FloodWait to tolerate before stopping account
+  human_like_jitter: true          # Add random jitter to all delays
+
+# ---- Logging ----
+logging:
+  level: "INFO"   # DEBUG, INFO, WARNING, ERROR
+  log_to_file: true
+  log_file: "telegram_engine.log"
+
+# ---- Session Storage ----
+sessions_dir: "sessions"
